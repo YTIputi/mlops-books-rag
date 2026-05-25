@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+
+.env
+.env.local
+
+.idea/
+.vscode/
+.DS_Store
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+dist/
+build/
+
+# Локальные данные (книги/датасеты)
+data/*
+!data/.gitkeep
+
+# Notebooks
+notebooks/.ipynb_checkpoints/
+
+# MLflow локальные артефакты (если запускался не в docker)
+mlruns/

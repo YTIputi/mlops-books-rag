@@ -1,0 +1,11 @@
+httpx==0.28.1
+boto3==1.35.81
+qdrant-client==1.12.1
+ebooklib==0.18
+beautifulsoup4==4.12.3
+sentence-transformers==3.3.1
+pydantic==2.10.3
+pydantic-settings==2.7.0
+numpy==1.26.4
+mlflow==2.18.0
+PyYAML==6.0.2

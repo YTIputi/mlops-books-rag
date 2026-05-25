@@ -1,0 +1,36 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "venv", "build", "dist", "data", "notebooks"]
+
+[tool.ruff.lint]
+# Минимальный набор правил: настоящие ошибки + неиспользуемые импорты.
+# Расширенный pep8/style не делаем, чтобы не мешать быстрой итерации.
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes (unused imports, undefined names)
+    "W",    # pycodestyle warnings
+    "I",    # isort (порядок импортов)
+]
+ignore = [
+    "E501",  # line too long — мы и так стараемся, но не строго
+    "E741",  # ambiguous variable name (мешает math-кодинг)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F401"]            # тестовые файлы могут импортировать "лишнее"
+"**/__init__.py" = ["F401"]     # пустые __init__ — норма
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+# Добавляем services-директории в sys.path, чтобы тесты могли импортировать
+# experiments.metrics и ingestion.chunker без установки этих сервисов
+# в качестве пакетов.
+pythonpath = [
+    "services/experiments",
+    "services/ingestion",
+]

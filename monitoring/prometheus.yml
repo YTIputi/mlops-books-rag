@@ -1,0 +1,26 @@
+# Конфигурация Prometheus для мониторинга backend-сервиса.
+#
+# Что скрейпим:
+#   - backend:8000/metrics — наши кастомные метрики RAG-системы
+#
+# Интервал скрейпа 5 секунд достаточно частый для интерактивных дашбордов
+# и при этом не создаёт нагрузки на backend.
+
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: mlops-books-rag
+
+scrape_configs:
+  - job_name: backend
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["backend:8000"]
+        labels:
+          service: backend
+
+  # Self-monitoring — Prometheus собирает метрики о собственной работе
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

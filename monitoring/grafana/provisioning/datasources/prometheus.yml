@@ -1,0 +1,14 @@
+# Auto-provisioning: при старте Grafana автоматически добавляет
+# Prometheus как datasource. Без этого нужно было бы вручную через UI
+# каждый раз после docker compose down.
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
