@@ -7,7 +7,6 @@ from io import BytesIO
 import boto3
 from botocore.client import Config
 from ingestion.chunker import chunk_text
-
 from ingestion.parser import epub_to_text
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qmodels
